@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Neon Apex Duel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Local Multiplayer Arcade Racer</p>
+        <h1>Neon Apex Duel</h1>
+      </div>
+
+      <div class="hud-panel hud-panel--compact">
+        <div class="hud-row">
+          <span class="hud-label">Target Laps</span>
+          <span class="hud-value" id="targetLapsLabel">3</span>
+        </div>
+        <div class="hud-row">
+          <span class="hud-label">Status</span>
+          <span class="hud-value" id="statusLabel">Ready to race</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="sidebar">
+        <div class="hud-panel">
+          <h2>Race HUD</h2>
+          <div class="score-card player-one">
+            <div>
+              <p class="player-tag">Player 1</p>
+              <h3>WASD</h3>
+            </div>
+            <div class="score-meta">
+              <span>Lap <strong id="p1Lap">0</strong></span>
+              <span>Speed <strong id="p1Speed">0</strong></span>
+            </div>
+          </div>
+
+          <div class="score-card player-two">
+            <div>
+              <p class="player-tag">Player 2</p>
+              <h3>Arrows</h3>
+            </div>
+            <div class="score-meta">
+              <span>Lap <strong id="p2Lap">0</strong></span>
+              <span>Speed <strong id="p2Speed">0</strong></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hud-panel">
+          <h2>Controls</h2>
+          <ul class="controls-list">
+            <li><span>Player 1</span><strong>W accelerate, S brake, A/D steer</strong></li>
+            <li><span>Player 2</span><strong>Up accelerate, Down brake, Left/Right steer</strong></li>
+            <li><span>Goal</span><strong>Complete all laps first</strong></li>
+            <li><span>Tip</span><strong>Drifting too hard costs grip</strong></li>
+          </ul>
+        </div>
+
+        <div class="hud-panel">
+          <h2>Quick Tuning</h2>
+          <p class="hint">
+            Edit <code>CONFIG</code> near the top of <code>script.js</code> to change car speed, lap count,
+            colors, and track size.
+          </p>
+          <button class="secondary-button" id="restartButton" type="button">Restart Race</button>
+        </div>
+      </section>
+
+      <section class="game-stage">
+        <div class="canvas-frame">
+          <canvas id="gameCanvas" width="1280" height="720" aria-label="Two player racing game"></canvas>
+
+          <div class="overlay overlay--visible" id="menuOverlay">
+            <div class="overlay-card">
+              <p class="eyebrow">Split Screen Spirit, Single Screen Battle</p>
+              <h2>Race Into The Neon</h2>
+              <p>
+                A polished two-player top-down duel with lap racing, off-road slowdown, boosty handling,
+                shadows, skid effects, and an arcade-style finish.
+              </p>
+              <button class="primary-button" id="startButton" type="button">Start Engine</button>
+            </div>
+          </div>
+
+          <div class="overlay" id="winnerOverlay">
+            <div class="overlay-card">
+              <p class="eyebrow">Race Complete</p>
+              <h2 id="winnerTitle">Player 1 Wins!</h2>
+              <p id="winnerSubtitle">A clean finish under pressure.</p>
+              <button class="primary-button" id="playAgainButton" type="button">Race Again</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
